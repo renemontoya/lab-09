@@ -1,0 +1,13 @@
+one:
+  pet: one
+  vet: one
+  date: 2026-04-09 17:39:46
+  reason: Annual checkup
+  status: completed
+
+two:
+  pet: two
+  vet: two
+  date: 2026-04-10 10:00:00
+  reason: Vaccine review
+  status: scheduled

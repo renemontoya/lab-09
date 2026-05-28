@@ -1,0 +1,10 @@
+<div class="container">
+  <h1>New Appointment</h1>
+  <div class="card shadow-sm mt-4">
+    <div class="card-body">
+      <%= render "form", appointment: @appointment %>
+    </div>
+  </div>
+  <br>
+  <%= link_to "Back", appointments_path, class: "btn btn-secondary" %>
+</div>

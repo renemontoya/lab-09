@@ -1,0 +1,20 @@
+<h1>Owner Details</h1>
+
+<div class="card mb-3">
+  <div class="card-body">
+    <p><strong>Name:</strong> <%= @owner.first_name %> <%= @owner.last_name %></p>
+    <p><strong>Email:</strong> <%= @owner.email %></p>
+    <p><strong>Phone:</strong> <%= @owner.phone %></p>
+    <p><strong>Address:</strong> <%= @owner.address %></p>
+  </div>
+</div>
+
+<div class="d-flex gap-2">
+  <% if policy(@owner).edit? %>
+    <%= link_to "Edit", edit_owner_path(@owner), class: "btn btn-warning" %>
+  <% end %>
+
+  <% if policy(Owner).index_nav? %>
+    <%= link_to "Back to owners", owners_path, class: "btn btn-secondary" %>
+  <% end %>
+</div>

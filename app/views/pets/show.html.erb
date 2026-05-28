@@ -1,0 +1,37 @@
+<div class="container">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-4 text-center">
+          <% if @pet.photo.attached? %>
+            <%= image_tag @pet.photo.variant(resize_to_limit: [300, 300]), class: "img-fluid rounded border shadow-sm" %>
+          <% else %>
+            <div class="bg-light rounded border d-flex align-items-center justify-content-center mx-auto" style="width: 250px; height: 250px;">
+              <p class="text-muted">No photo available</p>
+            </div>
+          <% end %>
+        </div>
+
+        <div class="col-md-8">
+          <h1><%= @pet.name %></h1>
+          <hr>
+          <p><strong>Species:</strong> <%= @pet.species %></p>
+          <p><strong>Breed:</strong> <%= @pet.breed %></p>
+          <p><strong>Weight:</strong> <%= @pet.weight %> kg</p>
+          <p><strong>Date of birth:</strong> <%= @pet.date_of_birth %></p>
+          <p><strong>Owner:</strong> <%= "#{@pet.owner.first_name} #{@pet.owner.last_name}" %></p>
+
+          <div class="mt-4 d-flex gap-2">
+            <% if policy(@pet).edit? %>
+              <%= link_to "Edit", edit_pet_path(@pet), class: "btn btn-warning" %>
+            <% end %>
+            <% if policy(@pet).destroy? %>
+              <%= button_to "Delete", @pet, method: :delete, form: { data: { turbo_confirm: "Delete this pet?" } }, class: "btn btn-danger" %>
+            <% end %>
+            <%= link_to "Back", pets_path, class: "btn btn-secondary" %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

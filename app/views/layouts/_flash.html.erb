@@ -1,0 +1,8 @@
+<% flash.each do |key, msg| %>
+  <% next if key.to_s == "timedout" %>
+  <% alert_class = key.to_s == "notice" ? "success" : key.to_s == "alert" ? "danger" : "info" %>
+  <div class="alert alert-<%= alert_class %> alert-dismissible fade show" role="alert">
+    <%= msg %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% end %>

@@ -1,0 +1,14 @@
+one:
+  first_name: Victor
+  last_name: Vet
+  email: victor.vet@example.com
+  phone: "944444444"
+  specialization: General Practice
+  user: vet_user
+
+two:
+  first_name: Diego
+  last_name: Silva
+  email: diego.silva@example.com
+  phone: "955555555"
+  specialization: Surgery

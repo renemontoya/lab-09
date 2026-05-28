@@ -1,0 +1,69 @@
+<div class="container">
+  <div class="card mb-4 shadow">
+    <div class="card-header bg-primary text-white">
+      <h2 class="mb-0">Appointment: <%= @appointment.pet.name %></h2>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6">
+          <p><strong>Date:</strong> <%= @appointment.date.strftime("%d/%m/%Y %H:%M") %></p>
+          <p><strong>Vet:</strong> <%= @appointment.vet.first_name %> <%= @appointment.vet.last_name %></p>
+          <p><strong>Owner:</strong> <%= @appointment.pet.owner.first_name %> <%= @appointment.pet.owner.last_name %></p>
+        </div>
+        <div class="col-md-6">
+          <p><strong>Reason:</strong> <%= @appointment.reason %></p>
+          <p><strong>Status:</strong> <%= @appointment.status.humanize %></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex gap-2 mb-4">
+    <% if policy(@appointment).edit? %>
+      <%= link_to "Edit appointment", edit_appointment_path(@appointment), class: "btn btn-warning" %>
+    <% end %>
+    <% if policy(@appointment).destroy? %>
+      <%= button_to "Delete appointment", @appointment, method: :delete, form: { data: { turbo_confirm: "Delete this appointment?" } }, class: "btn btn-danger" %>
+    <% end %>
+    <% if policy(Treatment.new(appointment: @appointment)).new? %>
+      <%= link_to "Add treatment", new_appointment_treatment_path(@appointment), class: "btn btn-success" %>
+    <% end %>
+    <%= link_to "Back to appointments", appointments_path, class: "btn btn-secondary" %>
+    <%= link_to "View pet", @appointment.pet, class: "btn btn-outline-dark" %>
+  </div>
+
+  <h3 class="mt-4 mb-3">Treatments</h3>
+  <div class="row">
+    <% if @appointment.treatments.any? %>
+      <% @appointment.treatments.each do |treatment| %>
+        <div class="col-12 mb-3">
+          <div class="card border-start border-info border-4 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title text-info"><%= treatment.name %></h5>
+              <p class="text-muted small">Administered: <%= treatment.administered_at %></p>
+              <hr>
+              <div class="clinical-notes-content">
+                <%= treatment.clinical_notes %>
+              </div>
+
+              <% if policy(treatment).edit? || policy(treatment).destroy? %>
+                <div class="d-flex gap-2 mt-3">
+                  <% if policy(treatment).edit? %>
+                    <%= link_to "Edit", edit_appointment_treatment_path(@appointment, treatment), class: "btn btn-sm btn-outline-primary" %>
+                  <% end %>
+                  <% if policy(treatment).destroy? %>
+                    <%= button_to "Delete", appointment_treatment_path(@appointment, treatment), method: :delete, form: { data: { turbo_confirm: "Delete this treatment?" } }, class: "btn btn-sm btn-outline-danger" %>
+                  <% end %>
+                </div>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    <% else %>
+      <div class="col-12">
+        <div class="alert alert-warning">No treatments have been recorded for this appointment.</div>
+      </div>
+    <% end %>
+  </div>
+</div>

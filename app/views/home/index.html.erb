@@ -1,0 +1,7 @@
+<h1>VetClinic</h1>
+
+<p>This is the public landing page. Authorization is enforced after sign in for admins, vets, and owners.</p>
+
+<% unless user_signed_in? %>
+  <p><%= link_to "Sign in", new_user_session_path %></p>
+<% end %>

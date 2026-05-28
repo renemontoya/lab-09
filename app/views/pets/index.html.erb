@@ -1,0 +1,51 @@
+<div class="container">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Pets</h1>
+    <% if policy(Pet).new? %>
+      <%= link_to "New pet", new_pet_path, class: "btn btn-primary" %>
+    <% end %>
+  </div>
+
+  <table class="table table-hover">
+    <thead class="table-light">
+      <tr>
+        <th>Photo</th>
+        <th>Name</th>
+        <th>Species</th>
+        <th>Owner</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @pets.each do |pet| %>
+        <tr>
+          <td>
+            <% if pet.photo.attached? %>
+              <%= image_tag pet.photo.variant(resize_to_fill: [60, 60]), class: "rounded-circle border" %>
+            <% else %>
+              <div class="bg-light rounded-circle border d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                <span class="text-muted" style="font-size: 10px;">No photo</span>
+              </div>
+            <% end %>
+          </td>
+          <td><%= pet.name %></td>
+          <td><%= pet.species %></td>
+          <td><%= "#{pet.owner.first_name} #{pet.owner.last_name}" %></td>
+          <td>
+            <div class="btn-group">
+              <% if policy(pet).show? %>
+                <%= link_to "Show", pet, class: "btn btn-sm btn-outline-info" %>
+              <% end %>
+              <% if policy(pet).edit? %>
+                <%= link_to "Edit", edit_pet_path(pet), class: "btn btn-sm btn-outline-warning" %>
+              <% end %>
+              <% if policy(pet).destroy? %>
+                <%= link_to "Delete", pet, data: { turbo_method: :delete, turbo_confirm: "Delete this pet?" }, class: "btn btn-sm btn-outline-danger" %>
+              <% end %>
+            </div>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

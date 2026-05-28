@@ -1,0 +1,15 @@
+one:
+  name: Firulais
+  species: dog
+  breed: Quiltro
+  date_of_birth: 2019-05-10
+  weight: 15.5
+  owner: one
+
+two:
+  name: Pelusa
+  species: cat
+  breed: Persian
+  date_of_birth: 2020-08-20
+  weight: 4.2
+  owner: two

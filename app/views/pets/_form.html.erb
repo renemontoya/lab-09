@@ -1,0 +1,47 @@
+<%= form_with(model: pet) do |f| %>
+  <%= render "shared/error_messages", object: f.object %>
+
+  <div class="mb-3">
+    <%= f.label :name, "Name", class: "form-label" %>
+    <%= f.text_field :name, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :species, "Species", class: "form-label" %>
+    <%= f.text_field :species, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :breed, "Breed", class: "form-label" %>
+    <%= f.text_field :breed, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :weight, "Weight (kg)", class: "form-label" %>
+    <%= f.number_field :weight, step: :any, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :date_of_birth, "Date of birth", class: "form-label" %>
+    <%= f.date_field :date_of_birth, class: "form-control" %>
+  </div>
+
+  <% if policy(pet).permitted_attributes.include?(:owner_id) %>
+    <div class="mb-3">
+      <%= f.label :owner_id, "Owner", class: "form-label" %>
+      <%= f.collection_select :owner_id, @available_owners, :id, :email, { prompt: "Select an owner" }, { class: "form-select" } %>
+    </div>
+  <% else %>
+    <div class="mb-3">
+      <label class="form-label">Owner</label>
+      <input type="text" class="form-control" value="<%= (pet.owner || current_user.owner)&.email || "Assigned automatically" %>" disabled>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= f.label :photo, "Photo", class: "form-label" %>
+    <%= f.file_field :photo, class: "form-control" %>
+  </div>
+
+  <%= f.submit "Save pet", class: "btn btn-success" %>
+<% end %>

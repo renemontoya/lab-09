@@ -1,0 +1,16 @@
+<div class="card shadow-sm border-0">
+  <div class="card-body">
+    <h1 class="h3 mb-3"><%= "#{@vet.first_name} #{@vet.last_name}" %></h1>
+
+    <p><strong>Email:</strong> <%= @vet.email %></p>
+    <p><strong>Phone:</strong> <%= @vet.phone %></p>
+    <p><strong>Specialization:</strong> <%= @vet.specialization %></p>
+
+    <div class="d-flex gap-2 mt-4">
+      <% if policy(@vet).edit? %>
+        <%= link_to "Edit", edit_vet_path(@vet), class: "btn btn-primary" %>
+      <% end %>
+      <%= link_to "Back to vets", vets_path, class: "btn btn-outline-secondary" %>
+    </div>
+  </div>
+</div>

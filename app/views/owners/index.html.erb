@@ -1,0 +1,38 @@
+<h1>Owners</h1>
+
+<% if policy(Owner).new? %>
+  <%= link_to "New owner", new_owner_path, class: "btn btn-primary mb-3" %>
+<% end %>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>First name</th>
+      <th>Last name</th>
+      <th>Email</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @owners.each do |owner| %>
+      <tr>
+        <td><%= owner.first_name %></td>
+        <td><%= owner.last_name %></td>
+        <td><%= owner.email %></td>
+        <td>
+          <div class="d-flex gap-2">
+            <% if policy(owner).show? %>
+              <%= link_to "Show", owner, class: "btn btn-sm btn-info" %>
+            <% end %>
+            <% if policy(owner).edit? %>
+              <%= link_to "Edit", edit_owner_path(owner), class: "btn btn-sm btn-warning" %>
+            <% end %>
+            <% if policy(owner).destroy? %>
+              <%= button_to "Delete", owner, method: :delete, form: { data: { turbo_confirm: "Are you sure?" } }, class: "btn btn-sm btn-danger" %>
+            <% end %>
+          </div>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

@@ -1,0 +1,37 @@
+<nav style="background: #f4f4f4; padding: 10px; border-bottom: 1px solid #ccc; margin-bottom: 20px;">
+  <%= link_to "VetClinic", root_path %>
+
+  <% if user_signed_in? %>
+    |
+    <strong><%= current_user.full_name %></strong>
+
+    <% if policy(Owner).index_nav? %>
+      |
+      <%= link_to "Owners", owners_path %>
+    <% elsif current_user.owner.present? && policy(current_user.owner).show? %>
+      |
+      <%= link_to "My account", owner_path(current_user.owner) %>
+    <% end %>
+
+    <% if policy(Pet).index? %>
+      |
+      <%= link_to "Pets", pets_path %>
+    <% end %>
+
+    <% if policy(Vet).index? %>
+      |
+      <%= link_to "Vets", vets_path %>
+    <% end %>
+
+    <% if policy(Appointment).index? %>
+      |
+      <%= link_to "Appointments", appointments_path %>
+    <% end %>
+
+    |
+    <%= button_to "Sign out", destroy_user_session_path, method: :delete, style: "display: inline; background: none; border: none; color: blue; text-decoration: underline; cursor: pointer; padding: 0;" %>
+  <% else %>
+    |
+    <%= link_to "Sign in", new_user_session_path %>
+  <% end %>
+</nav>

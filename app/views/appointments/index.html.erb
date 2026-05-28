@@ -1,0 +1,55 @@
+<div class="container">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Appointments</h1>
+    <% if policy(Appointment).new? %>
+      <%= link_to "New appointment", new_appointment_path, class: "btn btn-success" %>
+    <% end %>
+  </div>
+
+  <table class="table table-striped shadow-sm">
+    <thead class="table-dark">
+      <tr>
+        <th>Pet</th>
+        <th>Owner</th>
+        <th>Vet</th>
+        <th>Date</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @appointments.each do |appointment| %>
+        <tr>
+          <td><strong><%= appointment.pet.name %></strong></td>
+          <td><%= appointment.pet.owner.last_name %></td>
+          <td>Dr. <%= appointment.vet.last_name %></td>
+          <td><%= appointment.date.strftime("%d/%m/%Y %H:%M") %></td>
+          <td><%= appointment.reason %></td>
+          <td>
+            <% badge_class = case appointment.status
+            when "completed" then "bg-success"
+            when "cancelled" then "bg-danger"
+            when "in_progress" then "bg-warning text-dark"
+            else "bg-info text-dark"
+            end %>
+            <span class="badge <%= badge_class %>"><%= appointment.status.humanize %></span>
+          </td>
+          <td>
+            <div class="btn-group">
+              <% if policy(appointment).show? %>
+                <%= link_to "Show", appointment, class: "btn btn-sm btn-primary" %>
+              <% end %>
+              <% if policy(appointment).edit? %>
+                <%= link_to "Edit", edit_appointment_path(appointment), class: "btn btn-sm btn-outline-warning" %>
+              <% end %>
+              <% if policy(appointment).destroy? %>
+                <%= link_to "Delete", appointment, data: { turbo_method: :delete, turbo_confirm: "Delete this appointment?" }, class: "btn btn-sm btn-outline-danger" %>
+              <% end %>
+            </div>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

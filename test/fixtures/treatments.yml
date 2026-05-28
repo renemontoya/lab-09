@@ -1,0 +1,15 @@
+one:
+  appointment: one
+  name: General Checkup
+  medication: Vitamins
+  dosage: 5ml
+  notes: Stable condition
+  administered_at: 2026-04-09 18:00:00
+
+two:
+  appointment: two
+  name: Vaccine Follow-up
+  medication: Booster
+  dosage: 2ml
+  notes: Monitor for 24 hours
+  administered_at: 2026-04-10 10:30:00
